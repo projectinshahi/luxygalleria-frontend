@@ -63,6 +63,8 @@ function SkeletonCard() {
 
 function ProductCard({ product, index }: { product: Product; index: number }) {
   const [imgIdx, setImgIdx] = useState(0);
+  // Photos mounted so far: the current one plus the next, so hidden photos never compete with the visible ones
+  const [mountedCount, setMountedCount] = useState(2);
   const [isAdded, setIsAdded] = useState(false);
   const { addToCart, cartCount } = useCart();
   const { showToast } = useToast();
@@ -101,7 +103,11 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
   useEffect(() => {
     if (product.images.length <= 1) return;
     const t = setInterval(
-      () => setImgIdx((p) => (p + 1) % product.images.length),
+      () => setImgIdx((p) => {
+        const next = (p + 1) % product.images.length;
+        setMountedCount((c) => Math.max(c, next + 2));
+        return next;
+      }),
       4000
     );
     return () => clearInterval(t);
@@ -116,7 +122,7 @@ function ProductCard({ product, index }: { product: Product; index: number }) {
       <Link href={`/products/${product.id}`} className="flex flex-col flex-grow focus:outline-none focus:ring-2 focus:ring-[#A68B5B]/50">
         {/* Image */}
         <div className="relative aspect-[3/4] overflow-hidden bg-slate-50">
-          {cardImages.map((src, i) => (
+          {cardImages.slice(0, mountedCount).map((src, i) => (
             <ResilientImage
               key={`${product.id}-img-${i}`}
               src={getImageUrl(src)}

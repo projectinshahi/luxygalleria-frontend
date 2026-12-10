@@ -16,16 +16,17 @@ const MOBILE_WIDTHS = [480, 750, 1080];
 const DESKTOP_WIDTHS = [768, 1280, 1600, 2048];
 const heroSrcSet = (url: string, mobileArt: boolean) => cloudinarySrcSet(url, mobileArt ? MOBILE_WIDTHS : DESKTOP_WIDTHS);
 
-// isMobile null: not measured yet (server render, first paint) — the <picture> source then picks the mobile art by media query
-function BannerImage({ slide, isMobile, priority }: { slide: ISlide; isMobile: boolean | null; priority: boolean }) {
-  const preferred = isMobile ? slide.mobileImage || slide.image : slide.image || slide.mobileImage || "";
+// The <picture> source picks the mobile art by media query, so the server HTML already has the right banner for the
+// screen and nothing swaps or remounts once JS measures the width
+function BannerImage({ slide, priority }: { slide: ISlide; priority: boolean }) {
+  const preferred = slide.image || slide.mobileImage || "";
   const alternate = preferred === slide.image ? slide.mobileImage : slide.image;
   const fallback = getPlaceholderUrl("Luxury Collection");
   const [src, setSrc] = useState(preferred || fallback);
   // A sized copy that failed is retried once as the original upload before trying the alternate art
   const [plain, setPlain] = useState(false);
   const srcSet = plain || src === fallback ? undefined : heroSrcSet(src, src === slide.mobileImage);
-  const mobileSource = isMobile === null && !plain && src === preferred && slide.mobileImage && slide.mobileImage !== src
+  const mobileSource = !plain && src === preferred && slide.mobileImage && slide.mobileImage !== src
     ? heroSrcSet(slide.mobileImage, true) ?? slide.mobileImage
     : undefined;
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -207,22 +208,21 @@ export default function HeroSection({ initialSlides }: { initialSlides?: ISlide[
       onTouchMove={onTouchMove}
       onTouchEnd={handleTouchEnd}
     >
-      {/* Background & Content Layer — the first slide fades in on hydration. Its image is in the HTML with
-          fetchpriority=high, so it downloads right away; starting visible made the banner the LCP element and tied LCP to
-          the image download (PageSpeed mobile 70 -> 59). */}
-      <AnimatePresence mode="sync">
+      {/* initial={false}: the first banner is visible in the server HTML (no fade-in wait after hydration). Slide changes
+          fade the next banner in over the current one, which stays opaque underneath (no dip to the background). */}
+      <AnimatePresence mode="sync" initial={false}>
         {finalSlides.map((slide, index) =>
           index === activeSlide ? (
             <m.div
               key={slide.id}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
+              exit={{ opacity: 0, zIndex: 0, transition: { opacity: { duration: 0, delay: 0.8 }, zIndex: { duration: 0 } } }}
               transition={{ duration: 0.8, ease: "easeInOut" }}
               className="absolute inset-0 overflow-hidden"
-              style={{ willChange: "opacity" }}
+              style={{ willChange: "opacity", zIndex: 1 }}
             >
-              <BannerImage key={`${slide.id}-${isMobile ? "mobile" : "desktop"}`} slide={slide} isMobile={isMobile} priority={index === 0} />
+              <BannerImage slide={slide} priority={index === 0} />
               <div className="absolute inset-0 bg-black/20 z-20 pointer-events-none" /> {/* overlay */}
 
               {/* Content specific to this slide */}
@@ -263,7 +263,7 @@ export default function HeroSection({ initialSlides }: { initialSlides?: ISlide[
           </button>
 
           {/* Dots Indicator */}
-          <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-4" role="tablist">
+          <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex gap-4" role="tablist">
             {finalSlides.map((slide, index) => (
               <button
                 key={slide.id}
