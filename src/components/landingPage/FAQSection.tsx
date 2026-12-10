@@ -203,17 +203,17 @@ export default function FAQSection({ page = false }: { page?: boolean }) {
   const active = FAQ_CATEGORIES.find((c) => c.id === activeId)!;
 
   return (
-    <section id="faq" aria-labelledby="faq-heading" className={`bg-background w-full ${page ? "pt-12 pb-16 md:pt-14 md:pb-24" : "py-12 md:py-20"}`}>
+    <section id="faq" aria-labelledby="faq-heading" className={`bg-background w-full ${page ? "pt-8 pb-12 md:pt-12 md:pb-16" : "py-10 md:py-16"}`}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_SCHEMA) }}
       />
-      <div className="max-w-4xl mx-auto px-6 md:px-12">
-        <div className="text-center mb-8 md:mb-12">
-          <p className="font-sans font-semibold text-xs tracking-[0.3em] uppercase text-[#5A3A1E] mb-4">
+      <div className="max-w-4xl mx-auto px-5 md:px-12">
+        <div className="text-center mb-6 md:mb-10">
+          <p className="font-sans font-semibold text-xs tracking-[0.3em] uppercase text-[#5A3A1E] mb-2 md:mb-3">
             FAQ
           </p>
-          <Heading id="faq-heading" className="font-serif font-normal text-3xl md:text-4xl lg:text-5xl text-slate-900 leading-tight mb-4">
+          <Heading id="faq-heading" className="font-serif font-normal text-3xl md:text-4xl lg:text-5xl text-slate-900 leading-tight mb-3">
             Frequently Asked Questions
           </Heading>
           <p className="font-sans text-base md:text-lg text-slate-500 leading-relaxed max-w-2xl mx-auto">
@@ -225,7 +225,7 @@ export default function FAQSection({ page = false }: { page?: boolean }) {
         <div
           role="group"
           aria-label="FAQ categories"
-          className="hide-scrollbar flex gap-2 overflow-x-auto -mx-6 px-6 md:mx-0 md:px-0 md:flex-wrap md:justify-center mb-6 md:mb-10"
+          className="hide-scrollbar flex gap-2 overflow-x-auto overscroll-x-contain -mx-5 px-5 scroll-px-5 after:content-[''] after:shrink-0 after:w-px md:after:hidden md:mx-0 md:px-0 md:flex-wrap md:justify-center mb-5 md:mb-8"
         >
           {FAQ_CATEGORIES.map((c) => {
             const selected = c.id === activeId;
@@ -252,7 +252,7 @@ export default function FAQSection({ page = false }: { page?: boolean }) {
           {active.faqs.map((f, i) => (
             <Accordion.Item key={f.q} value={`${active.id}-${i}`} className="border-b border-slate-200">
               <Accordion.Header>
-                  <Accordion.Trigger className="group flex w-full items-center justify-between gap-4 py-5 md:py-6 text-left font-sans font-semibold text-base md:text-lg text-slate-900 hover:text-[#5A3A1E] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A68B5B]/50 focus-visible:ring-offset-2 rounded-sm">
+                  <Accordion.Trigger className="group flex w-full items-center justify-between gap-4 py-4 md:py-5 text-left font-sans font-semibold text-base md:text-lg text-slate-900 hover:text-[#5A3A1E] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A68B5B]/50 focus-visible:ring-offset-2 rounded-sm">
                     <span>{f.q}</span>
                     <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-slate-200 text-[#8B5E34] transition-colors duration-300 group-hover:border-[#8B5E34]/40 group-data-[state=open]:bg-[#8B5E34] group-data-[state=open]:border-[#8B5E34] group-data-[state=open]:text-white">
                       <ChevronDown
@@ -264,7 +264,7 @@ export default function FAQSection({ page = false }: { page?: boolean }) {
                   </Accordion.Trigger>
               </Accordion.Header>
               <Accordion.Content className="accordion-content overflow-hidden">
-                <div className="pb-6 pr-0 md:pr-12 space-y-3 font-sans text-sm md:text-base text-slate-500 leading-relaxed">
+                <div className="pb-5 pr-0 md:pr-12 space-y-3 font-sans text-sm md:text-base text-slate-500 leading-relaxed">
                   {renderAnswer(f.a)}
                 </div>
               </Accordion.Content>

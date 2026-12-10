@@ -64,7 +64,13 @@ const footerLinks = [
   { label: "About", href: "/about" },
   { label: "Featured Products", href: "/products" },
   { label: "FAQ", href: "/faq" },
+];
+
+const policyLinks = [
   { label: "Refund & Replacement Policy", href: "/refund-replacement-policy" },
+  { label: "Shipping & Delivery Policy", href: "/shipping-policy" },
+  { label: "Terms & Conditions", href: "/terms-and-conditions" },
+  { label: "Privacy Policy", href: "/privacy-policy" },
 ];
 
 const deliveryCities = [
@@ -88,11 +94,11 @@ export default function Footer() {
         className="mx-auto w-full max-w-[1400px]" 
         style={{ paddingLeft: 'clamp(20px, 4vw, 60px)', paddingRight: 'clamp(20px, 4vw, 60px)' }}
       >
-        <div className="py-8 md:py-10 lg:py-16">
-          <div className="grid grid-cols-2 lg:grid-cols-12 gap-x-5 gap-y-8 lg:gap-12">
+        <div className="py-7 md:py-9 lg:py-12">
+          <div className="grid grid-cols-2 lg:grid-cols-12 gap-x-5 gap-y-6 lg:gap-10">
   
             {/* Brand column */}
-            <div className="col-span-2 lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left">
+            <div className="col-span-2 lg:col-span-5 flex flex-col items-center lg:items-start text-center lg:text-left">
               <div className="flex flex-col sm:flex-row items-center sm:items-center gap-3 sm:gap-6 mb-4 lg:mb-6 w-full justify-center lg:justify-start">
                 <Link href="/" className="inline-flex shrink-0 items-center group" aria-label="Luxy Galleria home">
                   {/* next/image: a resized AVIF/WebP of the 195 KB PNG (shown at most 180 px wide) */}
@@ -113,7 +119,7 @@ export default function Footer() {
               </div>
   
               {/* Delivery Cities */}
-              <p className="max-w-[72rem] text-[clamp(12px,1.2vw,14px)] leading-[1.6] text-slate-500 mb-5 lg:mb-8 w-full">
+              <p className="max-w-[72rem] text-[clamp(12px,1.2vw,14px)] leading-[1.6] text-slate-500 mb-4 lg:mb-6 w-full">
                 Delivered To: {leadingCities}, and {lastCity}.
               </p>
   
@@ -138,7 +144,7 @@ export default function Footer() {
   
             {/* Quick Links column */}
             <div className="col-span-1 lg:col-span-2 flex flex-col items-start text-left min-w-0">
-              <h3 className="text-[clamp(11px,1vw,12px)] font-bold uppercase tracking-[0.2em] text-[#8B5E34] mb-4 lg:mb-6 leading-none">Company</h3>
+              <h3 className="text-[clamp(11px,1vw,12px)] font-bold uppercase tracking-[0.2em] text-[#8B5E34] mb-2 lg:mb-5 leading-none">Company</h3>
               <ul className="space-y-0 lg:space-y-3">
                 {footerLinks.map(({ label, href }) => (
                   <li key={href}>
@@ -152,10 +158,27 @@ export default function Footer() {
                 ))}
               </ul>
             </div>
+
+            {/* Policies column */}
+            <div className="col-span-1 lg:col-span-2 flex flex-col items-start text-left min-w-0">
+              <h3 className="text-[clamp(11px,1vw,12px)] font-bold uppercase tracking-[0.2em] text-[#8B5E34] mb-2 lg:mb-5 leading-none">Policies</h3>
+              <ul className="space-y-0 lg:space-y-3">
+                {policyLinks.map(({ label, href }) => (
+                  <li key={href}>
+                    <Link
+                      href={href}
+                      className="text-[13px] lg:text-[clamp(13px,1.5vw,14px)] text-slate-500 hover:text-[#8B5E34] transition-colors font-medium flex items-center min-h-[44px] break-words lg:min-h-0 lg:inline-block lg:py-1"
+                    >
+                      {label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
   
             {/* Contact column */}
-            <div className="col-span-1 lg:col-span-3 flex flex-col items-start text-left min-w-0">
-              <h3 className="text-[clamp(11px,1vw,12px)] font-bold uppercase tracking-[0.2em] text-[#8B5E34] mb-4 lg:mb-6 leading-none">Contact</h3>
+            <div className="col-span-2 lg:col-span-3 flex flex-col items-start text-left min-w-0">
+              <h3 className="text-[clamp(11px,1vw,12px)] font-bold uppercase tracking-[0.2em] text-[#8B5E34] mb-2 lg:mb-5 leading-none">Contact</h3>
               <ul className="space-y-0 lg:space-y-3 w-full">
                 <li>
                   <a href={`tel:${CONTACT.phone}`} className="text-[13px] lg:text-[clamp(13px,1.5vw,14px)] text-slate-500 hover:text-[#8B5E34] transition-colors font-medium flex items-center min-h-[44px] break-words lg:min-h-0 lg:inline-block lg:py-1">
@@ -185,7 +208,7 @@ export default function Footer() {
   
         {/* Bottom bar */}
         {/* Bottom bar: the page ends here. WhatsApp / back-to-top sit in the bar itself, never over content. */}
-        <div className="py-4 lg:py-6 border-t border-slate-200 flex flex-col md:flex-row items-center justify-center md:justify-between gap-4">
+        <div className="py-4 lg:py-5 border-t border-slate-200 flex flex-col md:flex-row items-center justify-center md:justify-between gap-4">
           <p className="text-[clamp(11px,1vw,12px)] text-slate-500 text-center md:text-left">
             © {new Date().getFullYear()} <span className="font-bold text-[#8B5E34]">Luxy Galleria</span>. All rights reserved.
           </p>
