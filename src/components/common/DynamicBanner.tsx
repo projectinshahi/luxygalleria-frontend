@@ -39,7 +39,7 @@ export default function DynamicBanner() {
   const copy = (hidden: boolean) => (
     <div className="flex shrink-0" aria-hidden={hidden || undefined}>
       {bannerLines.map((line, index) => (
-        <span key={index} className="inline-block whitespace-nowrap px-12 sm:px-24">
+        <span key={index} className="banner-line inline-block whitespace-nowrap px-8 sm:px-24">
           {line}
         </span>
       ))}
@@ -47,7 +47,7 @@ export default function DynamicBanner() {
   );
 
   return (
-    <div className="bg-slate-500 text-slate-100 text-[12px] sm:text-xs font-bold py-2.5 relative z-[60] tracking-widest overflow-hidden select-none border-b border-slate-600/20">
+    <div className="bg-slate-500 text-slate-100 text-[12px] sm:text-xs font-bold py-2.5 relative z-[60] tracking-wide sm:tracking-widest overflow-hidden select-none border-b border-slate-600/20">
       <style>{`
         /* Two identical copies side by side; shifting by exactly one copy (-50%) loops seamlessly with no gap or jump */
         @keyframes marquee-scroll {
@@ -61,7 +61,11 @@ export default function DynamicBanner() {
           will-change: transform;
         }
         @media (prefers-reduced-motion: reduce) {
-          .marquee-track { animation: none; }
+          /* Static bar: wrap and centre the text instead of clipping it at the screen edge */
+          .marquee-track { animation: none; width: auto; flex-wrap: wrap; justify-content: center; }
+          .marquee-track > [aria-hidden] { display: none; }
+          .marquee-track > div { flex-wrap: wrap; justify-content: center; }
+          .banner-line { white-space: normal; text-align: center; padding: 0 1rem; }
         }
       `}</style>
       <div className="marquee-track">

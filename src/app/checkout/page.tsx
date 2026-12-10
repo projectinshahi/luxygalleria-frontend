@@ -382,30 +382,34 @@ export default function CheckoutPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA] pt-24 pb-16">
-      <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-20 pt-8">
+    <div className="min-h-screen bg-[#FAFAFA] pt-8 md:pt-24 pb-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 lg:px-20 md:pt-8">
 
         {/* Main Title */}
-        <h1 className="font-sans font-bold text-3xl md:text-4xl text-slate-900 mb-8 md:mb-12">
+        <h1 className="font-sans font-bold text-3xl md:text-4xl text-slate-900 mb-5 md:mb-12">
           Secure Checkout
         </h1>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 lg:gap-8 items-start">
 
           {/* ── Left Column (Steps) ── */}
-          <div className="lg:col-span-8 flex flex-col gap-12">
+          <div className="lg:col-span-8 flex flex-col gap-8 md:gap-12">
 
             {/* Step 1: HOW TO RECEIVE THE ORDER */}
-            <div className="flex flex-col gap-4">
-              <h2 className="font-sans font-bold text-xl text-[#0A192F]">How would you like to receive your order?</h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className={`border rounded-2xl p-5 bg-white ${!isPickup ? "border-[#0A192F] ring-1 ring-[#0A192F]" : "border-slate-200"}`}>
+            <div className="flex flex-col gap-3 sm:gap-4">
+              <div>
+                <h2 className="font-sans font-bold text-lg sm:text-xl text-[#0A192F]">How would you like to receive your order?</h2>
+                <p className="text-sm text-slate-500 mt-1">Pay online now. In-store pickup and home delivery are available. Delivery is free up to 3 km; additional charges apply beyond 3 km.</p>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                <div className={`border rounded-2xl p-4 sm:p-5 bg-white ${!isPickup ? "border-[#0A192F] ring-1 ring-[#0A192F]" : "border-slate-200"}`}>
                   <button type="button" onClick={() => setFulfillment({ method: "delivery" })} className="w-full min-h-[44px] flex items-center gap-3 text-left">
                     <Truck size={20} className="text-slate-600" />
                     <span className="font-bold text-slate-900">Home delivery</span>
                   </button>
+                  <p className="text-sm text-slate-500 mt-1">Pay online now. Free up to 3 km; additional charges apply beyond 3 km.</p>
                   {!isPickup && deliveryOptions.length > 0 && (
-                    <div className="mt-4 flex flex-col gap-2" role="radiogroup" aria-label="Delivery method">
+                    <div className="mt-3 flex flex-col gap-2" role="radiogroup" aria-label="Delivery method">
                       {/* The same refusal for every method (e.g. a product without a weight) is said once, not per method */}
                       {sharedDeliveryRefusal && <p className="text-sm text-amber-700" role="alert">{sharedDeliveryRefusal}</p>}
                       {deliveryOptions.map((o) => {
@@ -427,14 +431,14 @@ export default function CheckoutPage() {
                 </div>
                 {pickupOption && (
                   <button type="button" disabled={!pickupOption.allowed} onClick={() => setFulfillment({ method: "pickup" })}
-                    className={`text-left border rounded-2xl p-5 bg-white disabled:opacity-60 ${isPickup ? "border-[#0A192F] ring-1 ring-[#0A192F]" : "border-slate-200"}`}>
+                    className={`text-left border rounded-2xl p-4 sm:p-5 bg-white disabled:opacity-60 ${isPickup ? "border-[#0A192F] ring-1 ring-[#0A192F]" : "border-slate-200"}`}>
                     <span className="flex items-center gap-3">
                       <Store size={20} className="text-slate-600" />
                       <span className="font-bold text-slate-900">Store pickup</span>
                     </span>
                     {pickupOption.offered ? (
                       <>
-                        <span className="block text-sm text-slate-500 mt-2">Collect in store. Pay now online; no delivery fee.</span>
+                        <span className="block text-sm text-slate-500 mt-2">Pay online now and collect in store; no delivery fee.</span>
                         {pickupOption.eta && <span className="block text-sm text-slate-500">{pickupOption.eta}</span>}
                         {typeof pickupOption.fee === "number" && (
                           <span className="block text-sm font-semibold text-slate-700 mt-1">Pickup charge: {pickupOption.fee === 0 ? <span className="text-green-600">Free</span> : rupees(pickupOption.fee)}</span>
