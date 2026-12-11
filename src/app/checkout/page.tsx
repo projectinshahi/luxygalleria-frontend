@@ -399,7 +399,6 @@ export default function CheckoutPage() {
             <div className="flex flex-col gap-3 sm:gap-4">
               <div>
                 <h2 className="font-sans font-bold text-lg sm:text-xl text-[#0A192F]">How would you like to receive your order?</h2>
-                <p className="text-sm text-slate-500 mt-1">Pay online now. In-store pickup and home delivery are available. Delivery is free up to 3 km; additional charges apply beyond 3 km.</p>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                 <div className={`border rounded-2xl p-4 sm:p-5 bg-white ${!isPickup ? "border-[#0A192F] ring-1 ring-[#0A192F]" : "border-slate-200"}`}>
@@ -407,7 +406,6 @@ export default function CheckoutPage() {
                     <Truck size={20} className="text-slate-600" />
                     <span className="font-bold text-slate-900">Shipping</span>
                   </button>
-                  <p className="text-sm text-slate-500 mt-1">Pay online now. Free up to 3 km; additional charges apply beyond 3 km.</p>
                   {!isPickup && deliveryOptions.length > 0 && (
                     <div className="mt-3 flex flex-col gap-2" role="radiogroup" aria-label="Delivery method">
                       {/* The same refusal for every method (e.g. a product without a weight) is said once, not per method */}
@@ -438,7 +436,7 @@ export default function CheckoutPage() {
                     </span>
                     {pickupOption.offered ? (
                       <>
-                        <span className="block text-sm text-slate-500 mt-2">Pay online now and collect in store; no delivery fee.</span>
+                        <span className="block text-sm text-slate-500 mt-2">Pay online now. In-store pickup and home delivery are available. Delivery is free up to 3 km; additional charges apply beyond 3 km.</span>
                         {pickupOption.eta && <span className="block text-sm text-slate-500">{pickupOption.eta}</span>}
                         {typeof pickupOption.fee === "number" && (
                           <span className="block text-sm font-semibold text-slate-700 mt-1">Pickup charge: {pickupOption.fee === 0 ? <span className="text-green-600">Free</span> : rupees(pickupOption.fee)}</span>
