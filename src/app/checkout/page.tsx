@@ -405,7 +405,7 @@ export default function CheckoutPage() {
                 <div className={`border rounded-2xl p-4 sm:p-5 bg-white ${!isPickup ? "border-[#0A192F] ring-1 ring-[#0A192F]" : "border-slate-200"}`}>
                   <button type="button" onClick={() => setFulfillment({ method: "delivery" })} className="w-full min-h-[44px] flex items-center gap-3 text-left">
                     <Truck size={20} className="text-slate-600" />
-                    <span className="font-bold text-slate-900">Home delivery</span>
+                    <span className="font-bold text-slate-900">Shipping</span>
                   </button>
                   <p className="text-sm text-slate-500 mt-1">Pay online now. Free up to 3 km; additional charges apply beyond 3 km.</p>
                   {!isPickup && deliveryOptions.length > 0 && (
@@ -434,7 +434,7 @@ export default function CheckoutPage() {
                     className={`text-left border rounded-2xl p-4 sm:p-5 bg-white disabled:opacity-60 ${isPickup ? "border-[#0A192F] ring-1 ring-[#0A192F]" : "border-slate-200"}`}>
                     <span className="flex items-center gap-3">
                       <Store size={20} className="text-slate-600" />
-                      <span className="font-bold text-slate-900">Store pickup</span>
+                      <span className="font-bold text-slate-900">Store pick up / home delivery</span>
                     </span>
                     {pickupOption.offered ? (
                       <>
